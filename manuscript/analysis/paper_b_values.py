@@ -154,8 +154,32 @@ def main() -> None:
     main_alt = (ps[["Player_ID", "MIN"]].assign(rol=lab_alt).groupby(["Player_ID", "rol"])["MIN"].sum().reset_index()
                 .sort_values("MIN").groupby("Player_ID").tail(1).set_index("Player_ID")["rol"])
     d_alt = d.drop(columns="rol").join(main_alt)
+    def cond_summary(dd):
+        """RAPM'e koşullu kısmi η² (PIR40) + oyuncu bootstrap GA + aynı RAPM'de en büyük rol farkı."""
+        dd = dd.dropna(subset=["rol"])
+        pe_, beta_ = partial_eta(dd, "PIR40")
+        ii = np.arange(len(dd))
+        bs_ = [partial_eta(dd.iloc[rng.choice(ii, len(ii))], "PIR40")[0] for _ in range(a.B)]
+        adj_ = np.concatenate([[0.0], beta_[2:]])
+        return {"kismi_eta2_PIR40": round(pe_, 3), "kismi_eta2_PIR40_GA95": [round(float(x), 3) for x in np.percentile(bs_, [2.5, 97.5])],
+                "rol_araligi_RAPM_sabit_PIR40": round(float(adj_.max() - adj_.min()), 2)}
+
+    def role_of(lab):
+        return (ps[["Player_ID", "MIN"]].assign(rol=lab).groupby(["Player_ID", "rol"])["MIN"].sum().reset_index()
+                .sort_values("MIN").groupby("Player_ID").tail(1).set_index("Player_ID")["rol"])
+
+    # (c0) Performans değişkenleri (TS%, PIR40, VAL40) çıkarılmış roller: ana rol tanımı PIR40/VAL40 içerdiğinden
+    #      PIR'deki rol farkının yapı gereği olmayan sınaması (paylar + şut + ağ + boy)
+    f_np = raw_features(ps, ("adv", "shot", "net", "height"))
+    z_np = zscore(f_np, ps, fit)
+    lab_np = gmm(z_np[fit].to_numpy(), K, res["roles_final"]["kovaryans"]).predict(z_np.to_numpy()) + 1
+    d_np = d.drop(columns="rol").join(role_of(lab_np))
+    out["performanssiz_roller"] = {"degiskenler": list(f_np.columns),
+                                   "eta2": {m_: round(eta2(d_np, m_), 3) for m_ in ("PIR40", "VAL40", "RAPM")},
+                                   **cond_summary(d_np)}
     out["pir_bilesensiz_roller"] = {"degiskenler": list(f_alt.columns),
-                                    "eta2": {m_: round(eta2(d_alt, m_), 3) for m_ in ("PIR40", "VAL40", "RAPM")}}
+                                    "eta2": {m_: round(eta2(d_alt, m_), 3) for m_ in ("PIR40", "VAL40", "RAPM")},
+                                    **cond_summary(d_alt)}
     # (c2) Daha katı: yalnızca şut yeri payları + asist ağı (kullanım, hızlı hücum, ikinci şans oranları da çıkarılır)
     f_s = f_alt.drop(columns=["USG_pct", "fastbreak_rate", "second_chance_rate"])
     z_s = zscore(f_s, ps, fit)
@@ -164,7 +188,8 @@ def main() -> None:
               .sort_values("MIN").groupby("Player_ID").tail(1).set_index("Player_ID")["rol"])
     d_s = d.drop(columns="rol").join(main_s)
     out["pir_bilesensiz_roller_kati"] = {"degiskenler": list(f_s.columns),
-                                         "eta2": {m_: round(eta2(d_s, m_), 3) for m_ in ("PIR40", "VAL40", "RAPM")}}
+                                         "eta2": {m_: round(eta2(d_s, m_), 3) for m_ in ("PIR40", "VAL40", "RAPM")},
+                                         **cond_summary(d_s)}
 
     KA = 5 if K == 4 else 4
     ra = pd.read_csv(PROC / f"roles_final_K{KA}.csv")[["Player_ID", "Season", "Arketip"]]
