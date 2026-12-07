@@ -60,8 +60,18 @@ def raw_features(ps: pd.DataFrame, sets: tuple[str, ...]) -> pd.DataFrame:
     if "height" in sets:
         parts.append(key.merge(pd.read_csv(PROC / "bio.csv.gz"), how="left",
                                on=["Player_ID", "Season"])[["height_cm"]].set_axis(ps.index))
+    if "perf" in sets:
+        # Şut verimliliği ve bileşik değer endeksleri (kullanıcı kararı, 2026-12: ana rollere dahil)
+        a = key.merge(pd.read_csv(PROC / "advanced.csv.gz"), how="left", on=["Player_ID", "Season"])[["TS_pct"]]
+        pg = pd.read_csv(PROC / "player_game.csv.gz").groupby(["Player_ID", "Season"])[["Valuation", "MIN"]].sum()
+        pir = (pg["Valuation"] / pg["MIN"] * 40).rename("PIR40").reset_index()
+        pir = key.merge(pir, how="left", on=["Player_ID", "Season"])[["PIR40"]]
+        parts.append(pd.concat([a.set_axis(ps.index), pir.set_axis(ps.index), ps[["VAL40"]]], axis=1))
     f = pd.concat(parts, axis=1)
     return f[[c for c in f.columns if c not in DROP]]
+
+
+MAIN_SETS = ("adv", "shot", "net", "perf", "height")   # 2026-12: verimlilik + PIR/VAL + boy ana rollere eklendi
 
 
 def zscore(f: pd.DataFrame, ps: pd.DataFrame, fit: np.ndarray) -> pd.DataFrame:
@@ -115,7 +125,7 @@ def main() -> None:
     fit = (ps["MIN"] >= FIT_MIN).to_numpy()
     players, seasons = ps["Player_ID"].to_numpy(), ps["Season"].to_numpy()
 
-    raw = raw_features(ps, ("adv", "shot", "net"))
+    raw = raw_features(ps, MAIN_SETS)
     missing = raw[fit].isna().mean().round(4)
     z_all = zscore(raw, ps, fit)
     z = z_all[fit].to_numpy()
@@ -178,8 +188,9 @@ def main() -> None:
 
     # 4. Duyarlılık: diğer değişken setleri
     base_lab = {k: pd.read_csv(PROC / f"roles_final_K{k}.csv")["Arketip"].to_numpy()[fit] for k in (4, 5)}
-    sets = {"kutu_skoru": ("box",), "kutu_skoru+sut": ("box", "shot"), "paylar+sut": ("adv", "shot"),
-            "paylar+sut+ag (nihai)": ("adv", "shot", "net"), "paylar+sut+ag+boy": ("adv", "shot", "net", "height")}
+    sets = {"kutu_skoru": ("box",), "paylar+sut+ag (onceki ana)": ("adv", "shot", "net"),
+            "paylar+sut+ag+boy": ("adv", "shot", "net", "height"), "paylar+sut+ag+verim": ("adv", "shot", "net", "perf"),
+            "nihai (paylar+sut+ag+verim+boy)": MAIN_SETS}
     robust = {}
     for name, s in sets.items():
         zz = zscore(raw_features(ps, s), ps, fit)[fit].to_numpy()
@@ -192,7 +203,7 @@ def main() -> None:
 
     res = json.loads(RESULTS.read_text())
     res["roles_final"] = {"kovaryans": cov, "K": K, "fit_N": int(fit.sum()), "fit_oyuncu_N": int(len(np.unique(players[fit]))),
-                          "degiskenler": list(raw.columns), "eksik_pay": {c: float(v) for c, v in missing.items() if v > 0},
+                          "degiskenler": list(raw.columns), "degisken_setleri": list(MAIN_SETS), "eksik_pay": {c: float(v) for c, v in missing.items() if v > 0},
                           "B": a.B, "Brob": a.Brob, "tarama": scan, "nihai": finals, "duyarlilik": robust}
     RESULTS.write_text(json.dumps(res, indent=2, ensure_ascii=False))
 
