@@ -22,5 +22,5 @@ def fp(p):
 ci = lambda v, d=2: f"{num(v[0], d)} ile {num(v[1], d)}"
 
 ROLE_TR = {"Ball handler": "Top taşıyıcı", "Wing/forward": "Kanat/forvet", "Interior big": "İç uzun",
-           "Rim protector": "Pota koruyucu", "Wing": "Kanat", "Stretch forward": "Açılan forvet"}
+           "Rim protector": "Pota koruyucu", "Wing": "Kanat", "Stretch forward": "Açılan forvet", "Off-ball guard": "Topsuz guard"}
 WORD_TR = {4: "dört", 5: "beş", 6: "altı", 7: "yedi"}

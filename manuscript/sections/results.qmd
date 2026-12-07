@@ -20,8 +20,9 @@ Adding height left the partition largely unchanged (adjusted Rand index `{python
 ```{python}
 #| label: tbl-robust
 #| tbl-cap: "Variable sets without assist-network information give less stable partitions (stability with alternative variable sets and agreement with the final partition)."
-lab = {"kutu_skoru": "Box-score rates", "kutu_skoru+sut": "Box-score rates + shot profile", "paylar+sut": "Possession shares + shot profile",
-       "paylar+sut+ag (nihai)": "Possession shares + shot profile + assist network (final)", "paylar+sut+ag+boy": "Final + height"}
+lab = {"kutu_skoru": "Box-score rates", "paylar+sut+ag (onceki ana)": "Shares + shot profile + assist network (earlier main set)",
+       "paylar+sut+ag+boy": "Earlier set + height", "paylar+sut+ag+verim": "Earlier set + performance",
+       "nihai (paylar+sut+ag+verim+boy)": "Final (earlier set + performance + height)"}
 rows = []
 for s_ in lab:
     row = {"Variable set": lab[s_], "Variables": RF["duyarlilik"][f"{s_}_K{KM}"]["degisken_N"]}

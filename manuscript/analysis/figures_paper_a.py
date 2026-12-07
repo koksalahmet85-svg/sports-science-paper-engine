@@ -43,7 +43,7 @@ TR = {
     "Assists to centres": "Pivota asist", "Assist diversity": "Asist çeşitliliği", "Assisted 2-pt makes": "Asistli ikilik isabet",
     "Assisted 3-pt makes": "Asistli üçlük isabet", "Assists received from guards": "Guardlardan alınan asist",
     "Ball handler": "Top taşıyıcı", "Wing/forward": "Kanat/forvet", "Interior big": "İç uzun", "Rim protector": "Pota koruyucu",
-    "Wing": "Kanat", "Stretch forward": "Açılan forvet",
+    "Wing": "Kanat", "Stretch forward": "Açılan forvet", "Off-ball guard": "Topsuz guard",
     "Gaussian mixture, tied covariance": "Gauss karışımı, ortak kovaryans",
     "Gaussian mixture, diag covariance": "Gauss karışımı, köşegen kovaryans",
     "Previous 7-cluster Ward solution": "Tezdeki 7 kümeli Ward çözümü", "Number of roles": "Rol sayısı",

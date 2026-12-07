@@ -20,8 +20,9 @@ Boyun eklenmesi bölümlemeyi büyük ölçüde değiştirmemiştir (düzeltilmi
 ```{python}
 #| label: tbl-robust
 #| tbl-cap: "Asist ağı bilgisi içermeyen değişken setleri daha az kararlı bölümlemeler vermektedir (alternatif değişken setleriyle kararlılık ve nihai bölümlemeyle uyum)."
-lab = {"kutu_skoru": "Kutu skoru oranları", "kutu_skoru+sut": "Kutu skoru oranları + şut profili", "paylar+sut": "Hücum payları + şut profili",
-       "paylar+sut+ag (nihai)": "Hücum payları + şut profili + asist ağı (nihai)", "paylar+sut+ag+boy": "Nihai + boy"}
+lab = {"kutu_skoru": "Kutu skoru oranları", "paylar+sut+ag (onceki ana)": "Paylar + şut profili + asist ağı (önceki ana set)",
+       "paylar+sut+ag+boy": "Önceki set + boy", "paylar+sut+ag+verim": "Önceki set + performans",
+       "nihai (paylar+sut+ag+verim+boy)": "Nihai (önceki set + performans + boy)"}
 rows = []
 for s_ in lab:
     row = {"Değişken seti": lab[s_], "Değişken": RF["duyarlilik"][f"{s_}_K{KM}"]["degisken_N"]}

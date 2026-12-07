@@ -43,7 +43,7 @@ TR = {
     "PIR40 difference from {ref} at equal RAPM\n(points per 40 minutes)": "Aynı RAPM'de {ref} rolüne göre PIR40 farkı\n(40 dakikada puan)",
     "Regression on RAPM": "RAPM'e koşullu regresyon", "Instrumental variables (2SLS)": "Araç değişken (2SLS)",
     "Ball handler": "Top taşıyıcı", "Wing/forward": "Kanat/forvet", "Interior big": "İç uzun", "Rim protector": "Pota koruyucu",
-    "Wing": "Kanat", "Stretch forward": "Açılan forvet",
+    "Wing": "Kanat", "Stretch forward": "Açılan forvet", "Off-ball guard": "Topsuz guard",
 }
 LANG = "en"
 FIG = HERE.parents[1] / "manuscript_b" / "figures"
