@@ -9,19 +9,19 @@ Yöntem: `manuscript/analysis/archetype_formulas.py`. Tezin formül seçim süre
 
 | Segment modu | Dizilim-maç süresi | Dizilim-maç N | Test edilen formül | Anlamlı formül | Şansla beklenen anlamlı (perm. ort.) | p (anlamlı formül sayısı) | BH-FDR sonrası | χ² | p naif | p permütasyon | DKR payı | p (DKR) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | yok | 79,401 | 255 | 92 (2 pozitif) | 80.3 | 0.007 | 56 | 42.31 | 1.6e-07 | 0.002 | 0.193 | 0.036 |
-| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | ≥ 2 dk | 33,971 | 225 | 28 (23 pozitif) | 26.3 | 0.3666 | 4 | 8.85 | 0.18 | 0.2318 | 0.136 | 0.1678 |
-| Tez EK-2.7 kodu (başlangıç beşlisi yok) | yok | 63,297 | 244 | 88 (2 pozitif) | 74.4 | 0.008 | 48 | 45.8 | 3.3e-08 | 0.001 | 0.209 | 0.005 |
-| Tez EK-2.7 kodu (başlangıç beşlisi yok) | ≥ 2 dk | 25,602 | 211 | 34 (30 pozitif) | 32.0 | 0.3447 | 5 | 3.2 | 0.78 | 0.7922 | 0.112 | 0.4505 |
+| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | yok | 79,368 | 255 | 91 (2 pozitif) | 80.6 | 0.02 | 56 | 44.47 | 6e-08 | 0.001 | 0.196 | 0.027 |
+| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | ≥ 2 dk | 33,958 | 224 | 28 (23 pozitif) | 26.5 | 0.4046 | 4 | 8.84 | 0.18 | 0.2458 | 0.136 | 0.1548 |
+| Tez EK-2.7 kodu (başlangıç beşlisi yok) | yok | 63,269 | 244 | 89 (2 pozitif) | 74.6 | 0.004 | 47 | 43.92 | 7.7e-08 | 0.001 | 0.207 | 0.005 |
+| Tez EK-2.7 kodu (başlangıç beşlisi yok) | ≥ 2 dk | 25,592 | 211 | 34 (30 pozitif) | 32.0 | 0.3397 | 5 | 3.21 | 0.78 | 0.7922 | 0.112 | 0.4486 |
 
 ## B. Yaklaşık arketiplerle (tez EK-2.5 basılı kodu) — duyarlılık
 
 | Segment modu | Dizilim-maç süresi | Dizilim-maç N | Test edilen formül | Anlamlı formül | Şansla beklenen anlamlı (perm. ort.) | p (anlamlı formül sayısı) | BH-FDR sonrası | χ² | p naif | p permütasyon | DKR payı | p (DKR) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | yok | 79,504 | 227 | 78 (0 pozitif) | 73.8 | 0.2178 | 46 | 49.39 | 6.2e-09 | 0.023 | 0.141 | 0.1848 |
-| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | ≥ 2 dk | 34,002 | 182 | 30 (28 pozitif) | 24.2 | 0.0629 | 2 | 7.31 | 0.29 | 0.4705 | 0.047 | 0.8511 |
-| Tez EK-2.7 kodu (başlangıç beşlisi yok) | yok | 63,386 | 213 | 68 (1 pozitif) | 68.5 | 0.5834 | 43 | 35.79 | 3e-06 | 0.028 | 0.159 | 0.012 |
-| Tez EK-2.7 kodu (başlangıç beşlisi yok) | ≥ 2 dk | 25,630 | 158 | 30 (30 pozitif) | 28.2 | 0.3586 | 6 | 6.55 | 0.36 | 0.3576 | 0.06 | 0.6993 |
+| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | yok | 79,471 | 227 | 78 (0 pozitif) | 73.9 | 0.2108 | 46 | 49.34 | 6.4e-09 | 0.027 | 0.141 | 0.1708 |
+| Düzeltilmiş (başlangıç beşlileri kutu skorundan) | ≥ 2 dk | 33,989 | 182 | 30 (28 pozitif) | 24.1 | 0.0689 | 2 | 7.32 | 0.29 | 0.4855 | 0.047 | 0.8432 |
+| Tez EK-2.7 kodu (başlangıç beşlisi yok) | yok | 63,358 | 213 | 68 (1 pozitif) | 68.2 | 0.5524 | 43 | 35.75 | 3.1e-06 | 0.037 | 0.159 | 0.007 |
+| Tez EK-2.7 kodu (başlangıç beşlisi yok) | ≥ 2 dk | 25,620 | 158 | 30 (30 pozitif) | 28.4 | 0.3746 | 6 | 6.55 | 0.36 | 0.3516 | 0.06 | 0.7123 |
 
 ## Okuma
 - **Anlamlı formül sayısı, kısa dizilim yanlılığı giderildiğinde (≥ 2 dk) şansla beklenenin üzerinde değil** (permütasyon p sütunu). Filtresiz varyantta fazlalık var, ancak o formüllerin neredeyse tamamı negatif.

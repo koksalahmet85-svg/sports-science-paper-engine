@@ -21,6 +21,13 @@ def fp(p):
 
 ci = lambda v, d=2: f"{num(v[0], d)} ile {num(v[1], d)}"
 
+class TRStr(str):
+    """Türkçe büyük/küçük harf dönüşümü (İ→i, I→ı)."""
+    def lower(self):
+        return str.lower(self.replace("İ", "i").replace("I", "ı"))
+
+
 ROLE_TR = {"Ball handler": "Top taşıyıcı", "Wing/forward": "Kanat/forvet", "Interior big": "İç uzun",
            "Rim protector": "Pota koruyucu", "Wing": "Kanat", "Stretch forward": "Açılan forvet", "Off-ball guard": "Topsuz guard"}
+ROLE_TR = {k: TRStr(v) for k, v in ROLE_TR.items()}
 WORD_TR = {4: "dört", 5: "beş", 6: "altı", 7: "yedi"}
